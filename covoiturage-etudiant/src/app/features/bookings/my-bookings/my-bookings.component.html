@@ -1,0 +1,32 @@
+<section>
+  <h1 class="font-display text-3xl font-extrabold tracking-tight">Mes réservations</h1>
+  <p class="mt-1 text-muted">
+    {{ bookingService.totalSeats() }} place(s) réservée(s), soit
+    <strong class="text-ink">{{ bookingService.totalPaid() | priceTnd }}</strong> à régler aux conducteurs.
+  </p>
+
+  <ul class="mt-6 space-y-3">
+    @for (b of bookingService.bookings(); track b.id) {
+      <li class="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 ring-1 ring-line">
+        <div>
+          <p class="font-display text-lg font-bold">{{ b.from }} → {{ b.to }}</p>
+          <p class="text-sm text-muted">{{ b.date | date: 'EEEE d MMMM, HH:mm' }} · {{ b.date | timeUntil }}</p>
+          <p class="mt-1 text-sm">{{ b.passenger }} · {{ b.phone }}</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <p class="font-semibold">{{ b.seats }} place(s)</p>
+            <p class="text-sm text-muted">{{ b.seats * b.unitPrice | priceTnd }}</p>
+          </div>
+          <a [routerLink]="['/rides', b.rideId]" class="btn-ghost">Détail</a>
+          <button type="button" class="btn-danger" (click)="cancel(b)">Annuler</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="rounded-xl bg-white p-8 text-center text-muted ring-1 ring-line">
+        Tu n'as encore rien réservé.
+        <a routerLink="/rides" class="font-semibold text-sea-dark hover:underline">Trouver un trajet</a>
+      </li>
+    }
+  </ul>
+</section>

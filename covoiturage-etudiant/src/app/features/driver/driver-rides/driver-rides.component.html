@@ -1,0 +1,47 @@
+<div class="mb-5 grid gap-3 sm:grid-cols-3">
+  <div class="rounded-xl bg-white p-4 ring-1 ring-line">
+    <p class="text-sm text-muted">Trajets publiés</p>
+    <p class="font-display text-3xl font-extrabold">{{ myRides().length }}</p>
+  </div>
+  <div class="rounded-xl bg-white p-4 ring-1 ring-line">
+    <p class="text-sm text-muted">Places réservées</p>
+    <p class="font-display text-3xl font-extrabold">{{ bookedSeats() }}</p>
+  </div>
+  <div class="rounded-xl bg-white p-4 ring-1 ring-line">
+    <p class="text-sm text-muted">Recettes attendues</p>
+    <p class="font-display text-3xl font-extrabold">{{ revenue() | priceTnd }}</p>
+  </div>
+</div>
+
+<div class="overflow-x-auto rounded-xl bg-white ring-1 ring-line">
+  <table class="w-full min-w-[40rem] text-left text-sm">
+    <thead class="border-b border-line text-muted">
+      <tr>
+        <th class="px-4 py-3 font-medium">Trajet</th>
+        <th class="px-4 py-3 font-medium">Départ</th>
+        <th class="px-4 py-3 font-medium">Prix</th>
+        <th class="px-4 py-3 font-medium">Places</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (ride of myRides(); track ride.id) {
+        <tr class="border-b border-line/60 last:border-0">
+          <td class="px-4 py-3 font-semibold">{{ ride.from }} → {{ ride.to }}</td>
+          <td class="px-4 py-3">{{ ride.date | date: 'd MMM, HH:mm' }}</td>
+          <td class="px-4 py-3">{{ ride.price | priceTnd }}</td>
+          <td class="px-4 py-3">{{ ride.seats | seatsLeft }}</td>
+          <td class="space-x-2 px-4 py-3 text-right">
+            <!-- Lien relatif (diapo 135) : depuis /driver/rides, '../edit' mène à /driver/edit/:id -->
+            <a [routerLink]="['../edit', ride.id]" class="btn-ghost">Modifier</a>
+            <button type="button" class="btn-danger" (click)="remove(ride)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="px-4 py-8 text-center text-muted">Aucun trajet publié pour l'instant.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

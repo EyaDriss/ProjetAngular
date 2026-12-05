@@ -1,0 +1,77 @@
+<div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-sea-dark">
+  <a routerLink="/rides" class="hover:underline">← Retour aux trajets</a>
+  @if (ride(); as current) {
+    <!-- routerLink avec query params : /rides?from=Sfax -->
+    <a routerLink="/rides" [queryParams]="{ from: current.from }" class="hover:underline">
+      Tous les trajets au départ de {{ current.from }}
+    </a>
+  }
+</div>
+
+@if (notFound()) {
+  <div class="rounded-xl bg-white p-8 text-center ring-1 ring-line">
+    <h1 class="font-display text-2xl font-bold">Trajet introuvable</h1>
+    <p class="mt-2 text-muted">Ce trajet a peut-être été supprimé par son conducteur.</p>
+  </div>
+} @else if (ride(); as r) {
+  <div class="grid gap-6 lg:grid-cols-5">
+    <section class="space-y-5 lg:col-span-3">
+      <header class="rounded-xl bg-ink p-6 text-white">
+        <p class="text-sm text-white/70">{{ r.date | date: 'EEEE d MMMM y, HH:mm' }}</p>
+        <h1 class="mt-1 font-display text-3xl font-extrabold">{{ r.from }} → {{ r.to }}</h1>
+        <p class="mt-1 font-medium text-sun">{{ r.date | timeUntil }}</p>
+      </header>
+
+      <div class="grid gap-4 rounded-xl bg-white p-5 ring-1 ring-line sm:grid-cols-2">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-ink font-bold text-white">{{ r.driver | initials }}</span>
+          <div>
+            <p class="font-semibold">{{ r.driver }}</p>
+            <p class="text-sm text-muted">{{ r.phone }}</p>
+          </div>
+        </div>
+        <div class="sm:text-right">
+          <p class="font-display text-3xl font-extrabold">{{ r.price | priceTnd }}</p>
+          <p class="text-sm text-muted">par place</p>
+        </div>
+        <div class="sm:col-span-2">
+          <app-seats-badge [seats]="r.seats" [total]="r.totalSeats" />
+        </div>
+        @if (r.notes) {
+          <p class="rounded-lg bg-mist p-3 text-sm sm:col-span-2">{{ r.notes }}</p>
+        }
+      </div>
+    </section>
+
+    <aside class="lg:col-span-2">
+      @if (r.seats > 0) {
+        <app-booking-form [ride]="r" (booked)="onBooked($event)" />
+      } @else {
+        <div class="rounded-xl bg-alert/10 p-5 text-alert ring-1 ring-alert/30">
+          <h2 class="font-display text-xl font-bold">Ce trajet est complet</h2>
+          <p class="mt-1 text-sm">Regarde les autres trajets au départ de {{ r.from }} ci-dessous.</p>
+        </div>
+      }
+    </aside>
+  </div>
+
+  @if (similar$ | async; as others) {
+    @if (others.length > 0) {
+      <section class="mt-10">
+        <h2 class="mb-3 font-display text-xl font-bold">D'autres trajets au départ de {{ r.from }}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          @for (o of others; track o.id) {
+            <li>
+              <a [routerLink]="['/rides', o.id]" class="block rounded-lg bg-white p-4 ring-1 ring-line hover:ring-sea">
+                <p class="font-semibold">{{ o.from }} → {{ o.to }}</p>
+                <p class="text-sm text-muted">{{ o.date | date: 'EEE d MMM, HH:mm' }} · {{ o.price | priceTnd }}</p>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  }
+} @else {
+  <p class="text-muted">Chargement du trajet…</p>
+}

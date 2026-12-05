@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Palette « louage tunisien » : bleu nuit, vert-bleu de la Méditerranée, jaune des bandes de louage. */
+@theme {
+  --color-ink: #0f2a3d;
+  --color-sea: #0e7c86;
+  --color-sea-dark: #0a5f67;
+  --color-sun: #f5b700;
+  --color-mist: #edf2f3;
+  --color-line: #d5e0e3;
+  --color-muted: #566b78;
+  --color-alert: #c8433d;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-mist font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+  }
+}
+
+/* Classes réutilisées dans tous les templates (évite de répéter 15 utilitaires). */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-sea px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sea-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line transition-colors hover:bg-ink/5;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold text-alert ring-1 ring-alert/30 transition-colors hover:bg-alert/10;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm placeholder:text-muted/60 focus:border-sea focus:outline-none;
+  }
+  .field-error {
+    @apply border-alert;
+  }
+  .error {
+    @apply mt-1 text-xs font-medium text-alert;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Barre de navigation (événements du routeur) */
+@keyframes nav-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.nav-progress {
+  animation: nav-slide 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress {
+    animation: none;
+    width: 100%;
+  }
+}

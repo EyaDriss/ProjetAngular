@@ -1,0 +1,15 @@
+<section>
+  <h1 class="font-display text-3xl font-extrabold tracking-tight">Espace conducteur</h1>
+  <p class="mt-1 text-muted">
+    Connecté en tant que <strong class="text-ink">{{ auth.currentDriver()?.name }}</strong> : publie tes trajets et suis les réservations.
+  </p>
+
+  <nav class="mt-5 flex gap-2 border-b border-line pb-3 text-sm" aria-label="Espace conducteur">
+    <a routerLink="/driver/rides" routerLinkActive="bg-ink! text-white!" class="rounded-md px-3 py-2 font-medium hover:bg-ink/10">Mes trajets</a>
+    <a routerLink="/driver/add" routerLinkActive="bg-ink! text-white!" class="rounded-md px-3 py-2 font-medium hover:bg-ink/10">Nouveau trajet</a>
+  </nav>
+
+  <div class="mt-6">
+    <router-outlet />
+  </div>
+</section>

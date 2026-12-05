@@ -1,0 +1,12 @@
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { NavigationProgressComponent } from './shared/components/navigation-progress/navigation-progress.component';
+import { NavbarComponent } from './shared/components/navbar/navbar.component';
+import { ToastComponent } from './shared/components/toast/toast.component';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, NavbarComponent, ToastComponent, NavigationProgressComponent],
+  templateUrl: './app.html',
+})
+export class App {}

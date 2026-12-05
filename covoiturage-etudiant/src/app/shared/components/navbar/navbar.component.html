@@ -1,0 +1,35 @@
+<header class="bg-ink text-white">
+  <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3" aria-label="Navigation principale">
+    <a routerLink="/rides" class="font-display text-2xl font-extrabold tracking-tight">
+      Rafiq<span class="text-sun">.</span>
+      <span class="ml-2 hidden text-sm font-normal text-white/60 sm:inline">covoiturage étudiant</span>
+    </a>
+
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <ul class="flex items-center gap-1 text-sm">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="bg-white/15 !text-white"
+            class="flex items-center gap-2 rounded-md px-3 py-2 text-white/75 transition-colors hover:text-white"
+          >
+            {{ link.label }}
+            @if (link.path === '/my-bookings' && bookingService.bookings().length > 0) {
+              <span class="rounded-full bg-sun px-2 py-0.5 text-xs font-bold text-ink">
+                {{ bookingService.bookings().length }}
+              </span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+    @if (auth.currentDriver(); as me) {
+      <div class="flex items-center gap-2 text-sm text-white/80">
+        <span>{{ me.name }}</span>
+        <button type="button" class="rounded-md px-2 py-1 text-white/70 ring-1 ring-white/25 hover:text-white" (click)="logout()">Se déconnecter</button>
+      </div>
+    }
+    </div>
+  </nav>
+</header>

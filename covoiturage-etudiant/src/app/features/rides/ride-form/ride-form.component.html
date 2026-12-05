@@ -1,0 +1,73 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5 rounded-xl bg-white p-6 ring-1 ring-line">
+  <h2 class="font-display text-2xl font-bold">{{ isEdit ? 'Modifier le trajet' : 'Proposer un trajet' }}</h2>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label class="label" for="from">Ville de départ</label>
+      <input id="from" class="field" formControlName="from" list="form-cities" [class.field-error]="invalid('from') || (form.hasError('sameCity') && form.controls.to.touched)" />
+      @if (hasError('from', 'required')) { <p class="error">Le départ est obligatoire.</p> }
+      @if (hasError('from', 'minlength')) { <p class="error">Au moins 2 caractères.</p> }
+    </div>
+    <div>
+      <label class="label" for="to">Ville d'arrivée</label>
+      <input id="to" class="field" formControlName="to" list="form-cities" [class.field-error]="invalid('to') || (form.hasError('sameCity') && form.controls.from.touched)" />
+      @if (hasError('to', 'required')) { <p class="error">L'arrivée est obligatoire.</p> }
+      @if (hasError('to', 'minlength')) { <p class="error">Au moins 2 caractères.</p> }
+    </div>
+  </div>
+  @if (form.hasError('sameCity') && form.controls.from.touched && form.controls.to.touched) {
+    <p class="error">Le départ et l'arrivée doivent être différents.</p>
+  }
+
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class="sm:col-span-1">
+      <label class="label" for="date">Date et heure</label>
+      <input id="date" type="datetime-local" class="field" formControlName="date" [class.field-error]="invalid('date')" />
+      @if (hasError('date', 'required')) { <p class="error">La date est obligatoire.</p> }
+      @if (hasError('date', 'pastDate')) { <p class="error">La date doit être dans le futur.</p> }
+    </div>
+    <div>
+      <label class="label" for="seats">Places proposées</label>
+      <input id="seats" type="number" class="field" formControlName="seats" [class.field-error]="invalid('seats')" />
+      @if (invalid('seats')) { <p class="error">Entre 1 et 8 places.</p> }
+    </div>
+    <div>
+      <label class="label" for="price">Prix par place (DT)</label>
+      <input id="price" type="number" class="field" formControlName="price" [class.field-error]="invalid('price')" />
+      @if (invalid('price')) { <p class="error">Entre 1 et 200 DT.</p> }
+    </div>
+  </div>
+
+  <div>
+    <label class="label" for="driverId">Conducteur</label>
+    <select id="driverId" class="field" formControlName="driverId" [class.field-error]="invalid('driverId')">
+      <option [ngValue]="0" disabled>Choisir un conducteur</option>
+      @for (d of drivers(); track d.id) {
+        <option [ngValue]="d.id">{{ d.name }}</option>
+      }
+    </select>
+    @if (invalid('driverId')) { <p class="error">Choisis un conducteur dans la liste.</p> }
+    @if (selectedDriver(); as d) {
+      <p class="mt-1 text-xs text-muted">Contact affiché aux passagers : {{ d.phone }}</p>
+    }
+  </div>
+
+  <div>
+    <label class="label" for="notes">Informations pour les passagers (facultatif)</label>
+    <textarea id="notes" rows="3" class="field" formControlName="notes" placeholder="Point de rendez-vous, bagages…"></textarea>
+    <p class="mt-1 text-xs text-muted">{{ form.controls.notes.value.length }}/120</p>
+    @if (hasError('notes', 'maxlength')) { <p class="error">120 caractères maximum.</p> }
+  </div>
+
+  <datalist id="form-cities">
+    @for (city of cities; track city) {
+      <option [value]="city"></option>
+    }
+  </datalist>
+
+  <div class="flex flex-wrap justify-end gap-3 border-t border-dashed border-line pt-4">
+    <a routerLink="/driver/rides" class="btn-ghost">Annuler</a>
+    <button type="button" class="btn-ghost" (click)="reset()">Réinitialiser</button>
+    <button type="submit" class="btn-primary" [disabled]="saving()">{{ isEdit ? 'Enregistrer' : 'Publier le trajet' }}</button>
+  </div>
+</form>

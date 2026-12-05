@@ -1,0 +1,23 @@
+<section class="mx-auto max-w-md">
+  <h1 class="font-display text-3xl font-extrabold tracking-tight">Espace conducteur</h1>
+  <p class="mt-1 text-muted">Choisis ton profil pour publier et gérer tes trajets.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="mt-6 space-y-4 rounded-xl bg-white p-6 ring-1 ring-line">
+    <div>
+      <label class="label" for="login-driver">Conducteur</label>
+      <select id="login-driver" class="field" formControlName="driverId" [class.field-error]="submitted() && form.invalid">
+        <option [ngValue]="0" disabled>Choisir un profil</option>
+        @for (d of drivers(); track d.id) {
+          <option [ngValue]="d.id">{{ d.name }}</option>
+        }
+      </select>
+      @if (submitted() && form.invalid) {
+        <p class="error">Choisis un profil dans la liste.</p>
+      }
+      @if (drivers().length === 0) {
+        <p class="error">Aucun conducteur trouvé. Lance « npm run api:reset » pour recharger les données.</p>
+      }
+    </div>
+    <button type="submit" class="btn-primary w-full">Continuer</button>
+  </form>
+</section>

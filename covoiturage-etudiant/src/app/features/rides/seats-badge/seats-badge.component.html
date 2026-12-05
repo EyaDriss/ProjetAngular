@@ -1,0 +1,19 @@
+<div class="space-y-1.5">
+  <span
+    class="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold"
+    [ngClass]="{
+      'bg-sea/10 text-sea-dark': state() === 'ok',
+      'bg-sun/25 text-ink': state() === 'low',
+      'bg-alert/10 text-alert': state() === 'full'
+    }"
+  >
+    {{ seats() | seatsLeft }}
+  </span>
+  <div class="h-1.5 w-full overflow-hidden rounded-full bg-line">
+    <div
+      class="h-full rounded-full transition-[width] duration-300"
+      [ngClass]="{ 'bg-sea': state() === 'ok', 'bg-sun': state() === 'low', 'bg-alert': state() === 'full' }"
+      [ngStyle]="{ width: filled() + '%' }"
+    ></div>
+  </div>
+</div>

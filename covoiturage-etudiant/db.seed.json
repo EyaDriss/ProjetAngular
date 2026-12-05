@@ -1,0 +1,28 @@
+{
+  "drivers": [
+    {"id": 1, "name": "Ahmed Ben Salah", "phone": "22345678"},
+    {"id": 2, "name": "Salma Trabelsi", "phone": "55123456"},
+    {"id": 3, "name": "Yassine Mejri", "phone": "98765432"},
+    {"id": 4, "name": "Mariem Gharbi", "phone": "24681357"},
+    {"id": 5, "name": "Oussama Ben Amor", "phone": "52987654"},
+    {"id": 6, "name": "Rania Chaabane", "phone": "97112233"},
+    {"id": 7, "name": "Ines Jebali", "phone": "29876543"},
+    {"id": 8, "name": "Walid Khemiri", "phone": "56789012"},
+    {"id": 9, "name": "Hedi Zouari", "phone": "21098765"}
+  ],
+  "rides": [
+    {"id": 1, "from": "Sfax", "to": "Tunis", "date": "2026-12-05T07:30", "seats": 2, "totalSeats": 4, "price": 18, "driverId": 1, "driver": "Ahmed Ben Salah", "phone": "22345678", "notes": "Départ devant l'ISIMS. Bagages légers uniquement."},
+    {"id": 2, "from": "Sousse", "to": "Sfax", "date": "2026-12-05T17:30", "seats": 0, "totalSeats": 3, "price": 10, "driverId": 2, "driver": "Salma Trabelsi", "phone": "55123456", "notes": "Rendez-vous à la gare routière de Sousse."},
+    {"id": 3, "from": "Sfax", "to": "Monastir", "date": "2026-12-06T08:00", "seats": 3, "totalSeats": 4, "price": 12, "driverId": 3, "driver": "Yassine Mejri", "phone": "98765432"},
+    {"id": 4, "from": "Tunis", "to": "Sfax", "date": "2026-12-07T16:45", "seats": 1, "totalSeats": 4, "price": 18, "driverId": 4, "driver": "Mariem Gharbi", "phone": "24681357", "notes": "Retour du week-end, départ de Montplaisir."},
+    {"id": 5, "from": "Sfax", "to": "Sousse", "date": "2026-12-08T07:15", "seats": 4, "totalSeats": 4, "price": 11, "driverId": 5, "driver": "Oussama Ben Amor", "phone": "52987654"},
+    {"id": 6, "from": "Gabès", "to": "Sfax", "date": "2026-12-09T06:50", "seats": 2, "totalSeats": 3, "price": 14, "driverId": 6, "driver": "Rania Chaabane", "phone": "97112233"},
+    {"id": 7, "from": "Nabeul", "to": "Tunis", "date": "2026-12-10T18:00", "seats": 2, "totalSeats": 3, "price": 8, "driverId": 7, "driver": "Ines Jebali", "phone": "29876543"},
+    {"id": 8, "from": "Sfax", "to": "Djerba", "date": "2026-12-12T09:00", "seats": 3, "totalSeats": 4, "price": 25, "driverId": 8, "driver": "Walid Khemiri", "phone": "56789012", "notes": "Pause café à Gabès."},
+    {"id": 9, "from": "Sfax", "to": "Tunis", "date": "2026-12-19T06:30", "seats": 4, "totalSeats": 4, "price": 17, "driverId": 1, "driver": "Ahmed Ben Salah", "phone": "22345678", "notes": "Départ vacances d'hiver."}
+  ],
+  "bookings": [
+    {"id": 1, "rideId": 1, "from": "Sfax", "to": "Tunis", "date": "2026-12-05T07:30", "unitPrice": 18, "passenger": "Amine Kallel", "phone": "50112233", "seats": 1, "createdAt": "2026-12-01T10:15:00.000Z"},
+    {"id": 2, "rideId": 1, "from": "Sfax", "to": "Tunis", "date": "2026-12-05T07:30", "unitPrice": 18, "passenger": "Nour Hamdi", "phone": "93445566", "seats": 1, "createdAt": "2026-12-01T18:40:00.000Z"}
+  ]
+}

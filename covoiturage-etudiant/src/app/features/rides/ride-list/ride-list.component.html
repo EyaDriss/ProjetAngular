@@ -1,0 +1,57 @@
+<section>
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="font-display text-3xl font-extrabold tracking-tight">Trajets entre étudiants</h1>
+      <p class="mt-1 text-muted">
+        {{ rideService.availableCount() }} trajet(s) avec des places libres sur {{ rideService.rides().length }}.
+      </p>
+    </div>
+    <a routerLink="/driver/add" class="btn-ghost">Proposer un trajet</a>
+  </div>
+
+  <form [formGroup]="filters" class="mb-8 grid gap-4 rounded-xl bg-white p-4 ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
+    <div>
+      <label class="label" for="filter-from">Départ</label>
+      <input id="filter-from" class="field" formControlName="from" list="cities" placeholder="Sfax" />
+    </div>
+    <div>
+      <label class="label" for="filter-to">Arrivée</label>
+      <input id="filter-to" class="field" formControlName="to" list="cities" placeholder="Tunis" />
+    </div>
+    <div>
+      <label class="label" for="filter-sort">Trier par</label>
+      <select id="filter-sort" class="field" formControlName="sort">
+        <option value="date">Heure de départ</option>
+        <option value="price">Prix croissant</option>
+        <option value="seats">Places disponibles</option>
+      </select>
+    </div>
+    <label class="flex items-center gap-2 self-end pb-2 text-sm">
+      <input type="checkbox" class="h-4 w-4 accent-sea" formControlName="onlyAvailable" />
+      Masquer les trajets complets
+    </label>
+    <button type="button" class="btn-ghost self-end" (click)="resetFilters()">Réinitialiser</button>
+
+    <datalist id="cities">
+      @for (city of cities; track city) {
+        <option [value]="city"></option>
+      }
+    </datalist>
+  </form>
+
+  @if (rideService.error(); as message) {
+    <p class="rounded-lg border border-alert/30 bg-alert/10 p-4 text-alert" role="alert">{{ message }}</p>
+  } @else if (rideService.loading()) {
+    <p class="text-muted">Chargement des trajets…</p>
+  } @else {
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      @for (ride of visibleRides(); track ride.id) {
+        <app-ride-card [ride]="ride" (reserve)="onReserve($event)" />
+      } @empty {
+        <p class="col-span-full rounded-xl bg-white p-8 text-center text-muted ring-1 ring-line">
+          Aucun trajet ne correspond à ta recherche. Modifie les filtres ou propose ton propre trajet.
+        </p>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,69 @@
+<form #f="ngForm" (ngSubmit)="submit(f)" novalidate class="space-y-4 rounded-xl bg-white p-5 ring-1 ring-line">
+  <h2 class="font-display text-xl font-bold">Réserver ma place</h2>
+
+  <div ngModelGroup="passenger" class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label class="label" for="name">Nom complet</label>
+      <input
+        id="name"
+        name="name"
+        class="field"
+        [(ngModel)]="model.passenger.name"
+        #nameCtrl="ngModel"
+        required
+        minlength="3"
+        autocomplete="name"
+      />
+      @if (nameCtrl.invalid && (nameCtrl.touched || f.submitted)) {
+        <p class="error">
+          @if (nameCtrl.errors?.['required']) { Le nom est obligatoire. }
+          @else { Au moins 3 caractères. }
+        </p>
+      }
+    </div>
+
+    <div>
+      <label class="label" for="phone">Téléphone</label>
+      <input
+        id="phone"
+        name="phone"
+        class="field"
+        [(ngModel)]="model.passenger.phone"
+        #phoneCtrl="ngModel"
+        required
+        pattern="^[2-579][0-9]{7}$"
+        inputmode="numeric"
+        placeholder="22 345 678"
+      />
+      @if (phoneCtrl.invalid && (phoneCtrl.touched || f.submitted)) {
+        <p class="error">
+          @if (phoneCtrl.errors?.['required']) { Le téléphone est obligatoire. }
+          @else { 8 chiffres, sans espace (ex. 22345678). }
+        </p>
+      }
+    </div>
+  </div>
+
+  <div>
+    <label class="label" for="seats">Nombre de places</label>
+    <input
+      id="seats"
+      name="seats"
+      type="number"
+      class="field max-w-32"
+      [(ngModel)]="model.seats"
+      #seatsCtrl="ngModel"
+      required
+      min="1"
+      [max]="ride().seats"
+    />
+    @if (seatsCtrl.invalid && (seatsCtrl.touched || f.submitted)) {
+      <p class="error">Choisis entre 1 et {{ ride().seats }} place(s).</p>
+    }
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-line pt-4">
+    <p class="text-sm text-muted">Total à payer au conducteur : <strong class="text-ink">{{ total() | priceTnd }}</strong></p>
+    <button type="submit" class="btn-primary" [disabled]="submitting()">Confirmer la réservation</button>
+  </div>
+</form>

@@ -1,0 +1,41 @@
+@let r = ride();
+<article
+  class="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line transition-shadow"
+  [appFullRide]="r.seats === 0"
+  appHighlight
+  highlightColor="#0e7c86"
+>
+  <!-- Bande « louage » : jaune quand il reste peu de places, grise quand c'est complet -->
+  <div class="h-1.5" [class]="r.seats === 0 ? 'bg-line' : r.seats <= 2 ? 'bg-sun' : 'bg-sea'"></div>
+
+  <div class="flex flex-1 flex-col gap-4 p-5">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 font-display text-xl font-bold">
+          <span class="truncate">{{ r.from }}</span>
+          <span class="flex flex-1 items-center text-sea" aria-hidden="true">
+            <span class="h-2 w-2 rounded-full bg-sea"></span>
+            <span class="h-px flex-1 border-t-2 border-dashed border-sea/50"></span>
+            <span class="h-2 w-2 rounded-full border-2 border-sea bg-white"></span>
+          </span>
+          <span class="truncate">{{ r.to }}</span>
+        </div>
+        <p class="mt-1 text-sm text-muted">{{ r.date | date: 'EEEE d MMMM, HH:mm' }}</p>
+        <p class="text-sm font-medium text-sea-dark">{{ r.date | timeUntil }}</p>
+      </div>
+      <p class="shrink-0 font-display text-2xl font-extrabold">{{ r.price | priceTnd }}</p>
+    </div>
+
+    <div class="flex items-center gap-3 text-sm">
+      <span class="grid h-8 w-8 place-items-center rounded-full bg-ink text-xs font-bold text-white">{{ r.driver | initials }}</span>
+      <span>{{ r.driver }}</span>
+    </div>
+
+    <app-seats-badge [seats]="r.seats" [total]="r.totalSeats" />
+
+    <div class="mt-auto flex items-center justify-between gap-3 pt-1">
+      <a [routerLink]="['/rides', r.id]" class="text-sm font-semibold text-sea-dark underline-offset-4 hover:underline">Voir le détail</a>
+      <app-book-button [disabled]="r.seats === 0" (pressed)="reserve.emit(r)" />
+    </div>
+  </div>
+</article>
