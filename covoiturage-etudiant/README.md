@@ -13,7 +13,7 @@
 
 **Principe technique.** Application front-end Angular (composants standalone, signaux) qui communique avec une fausse API REST (`json-server`) contenant trois entités liées : `drivers`, `rides` et `bookings`. Un conducteur possède plusieurs trajets et chaque réservation pointe vers un trajet.
 
-## 3. Fonctionnalités
+## 2. Fonctionnalités
 
 **Côté passager**
 - Liste des trajets avec filtres (départ, arrivée, tri, masquer les complets), synchronisés avec l'URL : on peut recharger ou partager le lien sans perdre sa recherche.
