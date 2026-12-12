@@ -11,7 +11,7 @@
 - **le passager** : il cherche un trajet (départ, arrivée, tri par prix ou par date), consulte le détail et réserve une ou plusieurs places ;
 - **le conducteur** : il publie ses trajets, les modifie, les supprime et suit les places restantes.
 
-**Principe technique.** Application front-end Angular (composants standalone, signaux) qui communique avec une fausse API REST (`json-server`) contenant trois entités liées : `drivers`, `rides` et `bookings`. Un conducteur possède plusieurs trajets (relation 1 → N) et chaque réservation pointe vers un trajet.
+**Principe technique.** Application front-end Angular (composants standalone, signaux) qui communique avec une fausse API REST (`json-server`) contenant trois entités liées : `drivers`, `rides` et `bookings`. Un conducteur possède plusieurs trajets et chaque réservation pointe vers un trajet.
 
 ## 3. Fonctionnalités
 
